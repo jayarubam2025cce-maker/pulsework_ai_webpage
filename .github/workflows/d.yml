@@ -22,17 +22,31 @@ jobs:
           node-version: 20
 
       - name: Install frontend dependencies
-        working-directory: ./React.js/sample-project
+        working-directory: ./my-project
         run: npm ci
 
       - name: Build frontend
-        working-directory: ./React.js/sample-project
+        working-directory: ./my-project
         run: npm run build
 
       - name: Install backend dependencies
-        working-directory: ./Server
+        working-directory: ./server
         run: npm ci
 
       - name: Run API tests
-        working-directory: ./Server
+        working-directory: ./server
         run: npm test
+
+  snyk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Snyk security check on server and my-project
+        uses: snyk/actions/node@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --all-projects --severity-threshold=high
