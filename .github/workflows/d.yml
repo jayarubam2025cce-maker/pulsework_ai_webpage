@@ -3,10 +3,10 @@ name: React Express CI
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
     branches:
-      - master
+      - main
 
 jobs:
   test:
@@ -22,11 +22,11 @@ jobs:
           node-version: 20
 
       - name: Install frontend dependencies
-        working-directory: ./react.js/sample-project
+        working-directory: ./React.js/sample-project
         run: npm ci
 
       - name: Build frontend
-        working-directory: ./react.js/sample-project
+        working-directory: ./React.js/sample-project
         run: npm run build
 
       - name: Install backend dependencies
