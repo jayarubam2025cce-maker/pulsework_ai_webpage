@@ -30,11 +30,11 @@ jobs:
         run: npm run build
 
       - name: Install backend dependencies
-        working-directory: ./server
+        working-directory: ./Server
         run: npm ci
 
       - name: Run API tests
-        working-directory: ./server
+        working-directory: ./Server
         run: npm test
 
   snyk:
